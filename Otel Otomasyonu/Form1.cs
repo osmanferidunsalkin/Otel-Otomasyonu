@@ -19,7 +19,7 @@ namespace Otel_Otomasyonu
         }
 
         SqlConnection baglanti = new SqlConnection(
-     "Data Source=FULL›ND›R-CO\\MSSQLSERVER01;Initial Catalog=OtelOtomasyonu;Integrated Security=True;TrustServerCertificate=True");
+     "Data Source=FULL√ùND√ùR-CO\\MSSQLSERVER01;Initial Catalog=OtelOtomasyonu;Integrated Security=True;TrustServerCertificate=True");
         public void RoomCheck()
         {
             //Oda durumu
@@ -42,8 +42,8 @@ namespace Otel_Otomasyonu
             SqlDataReader rdr = komut.ExecuteReader();
 
 
-            RoomsCombo.Items.Clear();       // ekleme ComboBox
-            fr2.EditRoomsCombo.Items.Clear(); // d¸zenleme ComboBox
+            RoomsCombo.Items.Clear();       
+            fr2.EditRoomsCombo.Items.Clear(); 
             while (rdr.Read())
             {
                 foreach (Control oda in Controls)
@@ -52,7 +52,7 @@ namespace Otel_Otomasyonu
                     if (oda is Button)
                     {
 
-                        if (rdr["oda"].ToString() == oda.Text && rdr["odadurumu"].ToString() == "BOﬁ")
+                        if (rdr["oda"].ToString() == oda.Text && rdr["odadurumu"].ToString() == "BO√û")
                         {
                             //MessageBox.Show($"Oda: {oda} - Durum: [{rdr["odadurumu"]}]");
                             oda.BackColor = Color.Green;
@@ -110,7 +110,7 @@ namespace Otel_Otomasyonu
             Button b = sender as Button;
             if (b.BackColor == Color.Red)
             {
-                DialogResult answer = MessageBox.Show("Odadan Á˝k˝˛ Yap˝ls˝n m˝", "«˝k˝˛", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                DialogResult answer = MessageBox.Show("Odadan √ß√Ωk√Ω√æ Yap√Ωls√Ωn m√Ω", "√á√Ωk√Ω√æ", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
 
 
 
@@ -119,15 +119,15 @@ namespace Otel_Otomasyonu
                 {
 
                     baglanti.Open();
-                    SqlCommand komut = new SqlCommand("delete from kay˝tbilgileri where oda='" + b.Text + "'", baglanti);
+                    SqlCommand komut = new SqlCommand("delete from kay√Ωtbilgileri where oda='" + b.Text + "'", baglanti);
                     komut.ExecuteNonQuery();
 
-                    SqlCommand komut2 = new SqlCommand("update odabilgilari set odadurumu='BOﬁ' where oda='" + b.Text + "'    ", baglanti);
+                    SqlCommand komut2 = new SqlCommand("update odabilgilari set odadurumu='BO√û' where oda='" + b.Text + "'    ", baglanti);
                     komut2.ExecuteNonQuery();
 
                     baglanti.Close();
 
-                    MessageBox.Show("Oda «˝k˝˛˝ Yap˝ld˝");
+                    MessageBox.Show("Oda √á√Ωk√Ω√æ√Ω Yap√Ωld√Ω");
                     RoomCheck();
                 }
             }
@@ -145,7 +145,7 @@ namespace Otel_Otomasyonu
                 BedsTxt.Text = rdr["yataksayisi"].ToString();
                 BathTxt.Text = rdr["banyosayisi"].ToString();
                 FrontTxt.Text = rdr["cephe"].ToString();
-                dailyPriceTxt.Text = rdr["g¸nl¸k¸cret"].ToString();
+                dailyPriceTxt.Text = rdr["g√ºnl√ºk√ºcret"].ToString();
             }
 
             baglanti.Close();
@@ -156,13 +156,13 @@ namespace Otel_Otomasyonu
         private void AddBtn_Click(object sender, EventArgs e)
         {
             baglanti.Open();
-            SqlCommand komut = new SqlCommand("insert into kay˝tbilgileri(ad,soyad,adres,telefon,email,oda,kat,gelistarihi,c˝k˝starihi,gun,gunlukucret,tutar,odemeturu,aciklama)" +
+            SqlCommand komut = new SqlCommand("insert into kay√Ωtbilgileri(ad,soyad,adres,telefon,email,oda,kat,gelistarihi,c√Ωk√Ωstarihi,gun,gunlukucret,tutar,odemeturu,aciklama)" +
                 "values('" + Nametxt.Text + "','" + Surnametxt.Text + "','" + Addresstxt.Text + "','" + Phonetxt.Text + "','" + Emailtxt.Text + "','" + RoomsCombo.Text + "','" + FloorTxt.Text + "','" + EntranceDate.Text + "','" + ExitDate.Text + "','" + Daytxt.Text + "','" + dailyPriceTxt.Text + "','" + PriceTxt.Text + "','" + billTypeCombo.Text + "','" + CaptionText.Text + "')", baglanti);
             komut.ExecuteNonQuery();
             SqlCommand komut1 = new SqlCommand("update odabilgilari set odadurumu='DOLU' where oda='" + RoomsCombo.SelectedItem + "'", baglanti);
             komut1.ExecuteNonQuery();
             baglanti.Close();
-            MessageBox.Show("Kay˝t Eklendi");
+            MessageBox.Show("Kay√Ωt Eklendi");
             RoomsCombo.Text = "";
             billTypeCombo.Text = "";
             RoomCheck();
